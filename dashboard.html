@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Research Papers Portal | Dashboard</title>
+    <meta name="description" content="Statistics dashboard for the Bibliotheca Alexandrina research paper collection.">
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <nav class="navbar navbar-expand-lg navbar-dark portal-navbar sticky-top" aria-label="Primary navigation">
+      <div class="container-xl">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+          <i class="bi bi-journal-text" aria-hidden="true"></i>
+          <span>Research Papers Portal</span>
+        </a>
+        <button class="btn btn-outline-light d-lg-none ms-auto mobile-menu-button" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+          <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-house-door" aria-hidden="true"></i> Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="papers.html"><i class="bi bi-file-earmark-text" aria-hidden="true"></i> Papers</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="dashboard.html"><i class="bi bi-bar-chart" aria-hidden="true"></i> Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html"><i class="bi bi-info-circle" aria-hidden="true"></i> About</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main id="main">
+      <header class="page-header">
+        <div class="container-xl">
+          <p class="page-eyebrow mb-2">Research Analytics</p>
+          <h1 class="display-title mb-3">Publication Dashboard</h1>
+          <p class="lead text-muted mb-0">Statistics calculated dynamically from the collected research paper dataset.</p>
+        </div>
+      </header>
+
+      <section class="py-5" aria-labelledby="kpi-heading">
+        <div class="container-xl">
+          <h2 id="kpi-heading" class="visually-hidden">Dashboard KPI Cards</h2>
+          <div id="dashboardStatus"></div>
+          <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-4 mb-5">
+            <div class="col">
+              <article class="card stat-card h-100">
+                <div class="card-body">
+                  <span class="stat-icon mb-3"><i class="bi bi-journal-text" aria-hidden="true"></i></span>
+                  <p class="text-muted fw-semibold mb-1">Total Papers Found</p>
+                  <p id="kpiTotalPapers" class="stat-value mb-0">0</p>
+                </div>
+              </article>
+            </div>
+            <div class="col">
+              <article class="card stat-card h-100">
+                <div class="card-body">
+                  <span class="stat-icon mb-3"><i class="bi bi-calendar-range" aria-hidden="true"></i></span>
+                  <p class="text-muted fw-semibold mb-1">Publication Years Covered</p>
+                  <p id="kpiYearsCovered" class="stat-value mb-0">0</p>
+                </div>
+              </article>
+            </div>
+            <div class="col">
+              <article class="card stat-card h-100">
+                <div class="card-body">
+                  <span class="stat-icon mb-3"><i class="bi bi-building" aria-hidden="true"></i></span>
+                  <p class="text-muted fw-semibold mb-1">Unique Journals / Publishers</p>
+                  <p id="kpiPublishers" class="stat-value mb-0">0</p>
+                </div>
+              </article>
+            </div>
+            <div class="col">
+              <article class="card stat-card h-100">
+                <div class="card-body">
+                  <span class="stat-icon mb-3"><i class="bi bi-award" aria-hidden="true"></i></span>
+                  <p class="text-muted fw-semibold mb-1">Most Productive Year</p>
+                  <p id="kpiProductiveYear" class="stat-value mb-1">0</p>
+                  <p id="kpiProductiveYearSubtext" class="kpi-subtext mb-0">0 Papers</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="row g-4 mb-5">
+            <div class="col-xl-6">
+              <section class="card dashboard-card h-100" aria-labelledby="papers-by-year-heading">
+                <div class="card-header" id="papers-by-year-heading">Papers Found by Year</div>
+                <div class="card-body">
+                  <div class="chart-box">
+                    <canvas id="papersByYearChart" role="img" aria-label="Bar chart showing papers found by year"></canvas>
+                  </div>
+                </div>
+              </section>
+            </div>
+            <div class="col-xl-6">
+              <section class="card dashboard-card h-100" aria-labelledby="top-publishers-heading">
+                <div class="card-header" id="top-publishers-heading">Top Journals / Publishers</div>
+                <div class="card-body">
+                  <div class="chart-box">
+                    <canvas id="topPublishersChart" role="img" aria-label="Horizontal bar chart showing top publishers"></canvas>
+                  </div>
+                </div>
+              </section>
+            </div>
+            <div class="col-xl-6">
+              <section class="card dashboard-card h-100" aria-labelledby="distribution-heading">
+                <div class="card-header" id="distribution-heading">Publication Distribution</div>
+                <div class="card-body">
+                  <div class="chart-box">
+                    <canvas id="distributionChart" role="img" aria-label="Doughnut chart showing publication distribution"></canvas>
+                  </div>
+                </div>
+              </section>
+            </div>
+            <div class="col-xl-6">
+              <section class="card dashboard-card h-100" aria-labelledby="cumulative-heading">
+                <div class="card-header" id="cumulative-heading">Papers Collected Over Time</div>
+                <div class="card-body">
+                  <div class="chart-box">
+                    <canvas id="cumulativeChart" role="img" aria-label="Line chart showing cumulative papers over time"></canvas>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <section class="card summary-panel" aria-labelledby="summary-heading">
+            <div class="card-header" id="summary-heading">Collection Summary</div>
+            <div class="card-body">
+              <div id="journeySummary" class="summary-grid" aria-live="polite"></div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container-xl d-flex flex-column flex-md-row justify-content-between gap-3">
+        <div>
+          <strong>Research Papers Portal</strong>
+          <div>Bibliotheca Alexandrina Research Collection | 2010-2026</div>
+        </div>
+        <div>Publication metadata and research analytics.</div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+    <script src="assets/js/data.js" defer></script>
+    <script src="assets/js/dashboard.js" defer></script>
+  </body>
+</html>
